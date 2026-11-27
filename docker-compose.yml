@@ -1,0 +1,14 @@
+name: eduardo-8021
+
+services:
+  aplicacion:
+    build: .
+    container_name: eduardo-8021
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
